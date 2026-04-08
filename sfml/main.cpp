@@ -3,7 +3,7 @@
 #include <battery/embed.hpp>
 #include <chrono>
 
-#include "logo.h"
+#include "sprite_logo.h"
 #include "async_update.h"
 #include "fps_counter.h"
 
@@ -16,14 +16,14 @@ int main(int argc, char* argv[]) {
     bool window_fs = false;
     bool fps_show = true;
 
-    const auto font_file = b::embed<"assets/EMprint-Regular.ttf">();
-    const auto image_file = b::embed<"assets/misu.png">();
+    const auto font_file = b::embed<"../common/assets/EMprint-Regular.ttf">();
+    const auto image_file = b::embed<"../common/assets/misu.png">();
 
 
     const sf::Font font(font_file.data(), font_file.size());
     sf::Text text(font, "FPS: 0", 15);
     FPSCounter fps_counter;
-    Logo logo(image_file);
+    SpriteLogo logo(image_file);
 
     text.setPosition({10.0f, 5.0f});
     text.setOutlineColor(sf::Color::Black);

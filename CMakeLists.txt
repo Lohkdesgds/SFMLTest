@@ -19,27 +19,26 @@ execute_process( COMMAND git submodule update --init --recursive )
 
 
 # ==== SETUP VARIABLES ==== #
-file(GLOB_RECURSE DEPS_SRCS "deps/**/*.h")
+#file(GLOB_RECURSE DEPS_SRCS "deps/**/*.h")
 set(DEPS_INCLUDES
     ${CMAKE_CURRENT_SOURCE_DIR}/deps
     ${CMAKE_CURRENT_SOURCE_DIR}/deps/json/single_include
+    ${CMAKE_CURRENT_SOURCE_DIR}/common/include
+    ${CMAKE_CURRENT_SOURCE_DIR}/common/impl
     #${CMAKE_CURRENT_SOURCE_DIR}/deps/battery-embed/include
     #${CMAKE_CURRENT_SOURCE_DIR}/deps/battery-embed/src
     #${CMAKE_CURRENT_SOURCE_DIR}/deps/SFML/include
 )
 
+file(GLOB_RECURSE COMMON_SRCS
+    ${CMAKE_CURRENT_SOURCE_DIR}/common/src/*.cpp
+)
+
 
 # ==== SETUP DEPENDENCIES ==== #
 include(FetchContent)
-message(STATUS "Fetching dependencies")
 
-FetchContent_Declare(SFML
-    GIT_REPOSITORY https://github.com/SFML/SFML.git
-    GIT_TAG 3.0.1
-    GIT_SHALLOW ON
-    EXCLUDE_FROM_ALL
-    SYSTEM)
-FetchContent_MakeAvailable(SFML)
+set(B_PRODUCTION_MODE ON)
 
 FetchContent_Declare(
   battery-embed
@@ -59,5 +58,6 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 enable_testing()
 
 # ==== ADDING PROJECTS ==== #
-add_subdirectory(main)
+add_subdirectory(sfml)
+add_subdirectory(sdl3)
 #add_subdirectory(test) # No need for now, this is just a test project
